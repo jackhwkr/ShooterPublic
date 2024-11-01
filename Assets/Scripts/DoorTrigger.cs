@@ -23,7 +23,7 @@ public class DoorTrigger : MonoBehaviour
                 //open door
                 door.GetComponent<Animator>().SetTrigger("UpdateState");
             }
-        } else {
+        } else if (inTrigger) {
             //hide text
             indicator.SetActive(false);
         }
@@ -35,5 +35,6 @@ public class DoorTrigger : MonoBehaviour
 
     private void OnTriggerExit(Collider other) {
         inTrigger = false;
+        indicator.SetActive(false);
     }
 }
