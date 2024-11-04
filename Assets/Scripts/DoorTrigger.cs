@@ -14,7 +14,7 @@ public class DoorTrigger : MonoBehaviour
 
     private void Update() {
         RaycastHit hit;
-        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out hit, 100f) && inTrigger && hit.transform.CompareTag("Door")) {
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out hit, 2f) && inTrigger && hit.transform.CompareTag("Door")) {
             //display "press e to use door"
             indicator.SetActive(true);
 
