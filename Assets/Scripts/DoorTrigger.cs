@@ -1,6 +1,4 @@
 using UnityEngine;
-using TMPro;
-
 public class DoorTrigger : MonoBehaviour
 {
     [SerializeField] GameObject indicator;
@@ -20,6 +18,7 @@ public class DoorTrigger : MonoBehaviour
 
             //detect for e presses
             if (Input.GetKeyDown(KeyCode.E)) {
+
                 //open door
                 door.GetComponent<Animator>().SetTrigger("UpdateState");
             }

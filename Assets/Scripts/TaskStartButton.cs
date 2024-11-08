@@ -5,6 +5,8 @@ public class TaskStartButton : MonoBehaviour
 {
     [SerializeField] private GameObject indicator;
     [SerializeField] private GameObject border;
+    [SerializeField] private GameObject targets;
+
     private bool inTrigger = false;
     private Camera cam;
 
@@ -23,14 +25,26 @@ public class TaskStartButton : MonoBehaviour
 
             //detect for e presses
             if (Input.GetKeyDown(KeyCode.E)) {
+                //hide outline
+                border.GetComponent<Image>().enabled = false;
 
+                targets.GetComponent<TaskScript>().StartTask();
+                transform.parent.GetChild(3).GetChild(5).GetChild(0).gameObject.SetActive(false);
+                transform.parent.GetChild(3).GetChild(5).GetChild(1).gameObject.SetActive(false);
             }
+
         } else if (inTrigger) {
             //hide text
             indicator.SetActive(false);
 
             //hide outline
             border.GetComponent<Image>().enabled = false;
+        }
+    }
+
+    private void OnDisable() {
+        if (indicator != null) {
+            indicator.SetActive(false);
         }
     }
 

@@ -6,8 +6,11 @@ TagManager:
   tags:
   - CinemachineTarget
   - Door
-  - Gun
   - TaskButton
+  - Equippable
+  - Drone
+  - NPC
+  - CardReader
   layers:
   - Default
   - TransparentFX
